@@ -1,4 +1,5 @@
 import { PRODUCTS, ACOUSTIC_PRESETS, PROMO_CODES } from './data.js';
+import { initHero3D, initStudio3DViewer, initSonicWave3D, bindTilt3D } from './motion3d.js';
 
 const STORAGE_CART_KEY = 'krona_cart_v1';
 const STORAGE_WISH_KEY = 'krona_wish_v1';
@@ -297,6 +298,8 @@ function renderCatalog() {
       `;
     })
     .join('');
+
+  bindTilt3D('.product-card');
 }
 
 function syncFilterUI() {
@@ -731,11 +734,12 @@ function renderCheckout() {
 }
 
 // =========================================================
-// Interactive Acoustic Signature Lab
+// Interactive Acoustic Signature Lab + 3D Wave Ribbon
 // =========================================================
 function initAcousticLab() {
   const eqBarsEl = document.getElementById('eqBars');
   eqBarsEl.innerHTML = Array.from({ length: 12 }, () => `<div class="eq-bar"></div>`).join('');
+  const sonicWave3D = initSonicWave3D(document.getElementById('sonicWave3dCanvas'));
 
   function applyPreset(key) {
     const preset = ACOUSTIC_PRESETS[key];
@@ -755,6 +759,8 @@ function initAcousticLab() {
     document.querySelectorAll('#presetTabs .preset-tab').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.preset === key));
     });
+
+    sonicWave3D.setPreset(key);
   }
 
   document.getElementById('presetTabs').addEventListener('click', (e) => {
@@ -764,6 +770,59 @@ function initAcousticLab() {
   });
 
   applyPreset('neutral');
+}
+
+// =========================================================
+// Interactive 360° 3D Studio Controls
+// =========================================================
+function initStudio3DSection() {
+  const canvas = document.getElementById('studio3dCanvas');
+  const hudEl = document.getElementById('studio3dHud');
+  const explodeBtn = document.getElementById('toggleExplodeBtn');
+  const wireBtn = document.getElementById('toggleWireframeBtn');
+  const orbitBtn = document.getElementById('toggleOrbitBtn');
+  const resetBtn = document.getElementById('reset3dBtn');
+  const themeRow = document.getElementById('theme3dRow');
+
+  if (!canvas) return;
+
+  const syncButtons = (s) => {
+    explodeBtn?.setAttribute('aria-pressed', String(s.targetExploded >= 0.45));
+    wireBtn?.setAttribute('aria-pressed', String(Boolean(s.wireframe)));
+    orbitBtn?.setAttribute('aria-pressed', String(Boolean(s.autoOrbit)));
+  };
+
+  const viewer = initStudio3DViewer(canvas, { hudEl, syncButtons });
+  if (!viewer) return;
+
+  explodeBtn?.addEventListener('click', () => {
+    const isExp = viewer.toggleExploded();
+    explodeBtn.setAttribute('aria-pressed', String(isExp));
+  });
+
+  wireBtn?.addEventListener('click', () => {
+    const isWire = viewer.toggleWireframe();
+    wireBtn.setAttribute('aria-pressed', String(isWire));
+  });
+
+  orbitBtn?.addEventListener('click', () => {
+    const isOrbit = viewer.toggleAutoOrbit();
+    orbitBtn.setAttribute('aria-pressed', String(isOrbit));
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    viewer.resetView();
+    syncButtons(viewer.getState());
+  });
+
+  themeRow?.addEventListener('click', (e) => {
+    const pill = e.target.closest('[data-3d-theme]');
+    if (!pill) return;
+    viewer.setTheme(pill.dataset['3dTheme']);
+    themeRow.querySelectorAll('[data-3d-theme]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b === pill));
+    });
+  });
 }
 
 // =========================================================
@@ -970,10 +1029,13 @@ function init() {
     input.value = '';
   });
 
-  // Initial render
+  // Initial render & 3D motion engine startup
   renderCatalog();
   updateBadgesAndCart();
+  initHero3D(document.getElementById('hero3dCanvas'));
+  initStudio3DSection();
   initAcousticLab();
+  bindTilt3D('.bento-card');
   initScrollRevealFallback();
 }
 

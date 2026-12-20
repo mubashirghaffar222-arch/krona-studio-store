@@ -41,6 +41,7 @@
 
         <nav class="primary-nav" aria-label="Primary">
           <a href="#catalog">Collection</a>
+          <a href="#studio-3d">3D Studio</a>
           <a href="#acoustic-lab">Sonic Lab</a>
           <a href="#craft">Engineering</a>
           <a href="#reviews">Collectors</a>
@@ -93,6 +94,7 @@
                 />
               </picture>
             </div>
+            <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
             <div class="hero-content">
               <div class="eyebrow">
                 <span class="eyebrow-dot" aria-hidden="true"></span>
@@ -228,12 +230,83 @@
         </div>
       </section>
 
+      <!-- Interactive 360° 3D Studio Hardware Inspector -->
+      <section class="section" id="studio-3d">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">02 / Real-Time 3D Motion Studio</div>
+              <h2 class="section-title">Inspect the AURA-01 Core in 3D</h2>
+              <p class="section-sub">
+                Drag anywhere on the stage to orbit 360°, expand the 5-layer CNC acoustic assembly, or switch between solid anodized metal and CAD wireframe.
+              </p>
+            </div>
+          </div>
+
+          <div class="studio3d-shell reveal-on-scroll">
+            <div class="studio3d-stage" aria-label="Interactive 3D AURA-01 acoustic driver assembly">
+              <canvas id="studio3dCanvas" class="studio3d-canvas"></canvas>
+              <div class="studio3d-hud-top">
+                <span class="hud-pill">
+                  <span class="eyebrow-dot" aria-hidden="true"></span>
+                  LIVE 3D ENGINE
+                </span>
+                <span class="hud-pill" id="studio3dHud">YAW -33° · PITCH 19° · SOLID CNC</span>
+              </div>
+              <div class="studio3d-hint">Drag to orbit 360° · Shift + Scroll to zoom</div>
+            </div>
+
+            <div class="studio3d-panel">
+              <div>
+                <div class="section-kicker" style="margin-bottom: 0.4rem;">Interactive Controls</div>
+                <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin: 0 0 0.9rem;">
+                  5-Axis Machined Architecture
+                </h3>
+                <div class="studio3d-controls">
+                  <button type="button" class="ctrl3d-btn" id="toggleExplodeBtn" aria-pressed="true">
+                    Exploded View
+                  </button>
+                  <button type="button" class="ctrl3d-btn" id="toggleWireframeBtn" aria-pressed="false">
+                    CAD Wireframe
+                  </button>
+                  <button type="button" class="ctrl3d-btn" id="toggleOrbitBtn" aria-pressed="true">
+                    Auto-Orbit
+                  </button>
+                  <button type="button" class="ctrl3d-btn" id="reset3dBtn">
+                    Reset Camera
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em;">
+                  3D Material Shader
+                </div>
+                <div class="theme3d-row" id="theme3dRow" role="group" aria-label="3D finish shader">
+                  <button type="button" class="theme3d-pill" data-3d-theme="copper" aria-pressed="true">Obsidian Copper</button>
+                  <button type="button" class="theme3d-pill" data-3d-theme="titanium" aria-pressed="false">Titanium</button>
+                  <button type="button" class="theme3d-pill" data-3d-theme="ember" aria-pressed="false">Ember Pulse</button>
+                </div>
+              </div>
+
+              <div class="layer-specs-list">
+                <div class="layer-spec-row"><span>Layer 01 · Acoustic Seal</span><strong>Memory Lambskin</strong></div>
+                <div class="layer-spec-row"><span>Layer 02 · Chassis Shell</span><strong>CNC 6061-T6 Alloy</strong></div>
+                <div class="layer-spec-row"><span>Layer 03 · Transducer</span><strong>50mm Beryllium Cone</strong></div>
+                <div class="layer-spec-row"><span>Layer 04 · Accent Collar</span><strong>Knurled C11000 Copper</strong></div>
+                <div class="layer-spec-row"><span>Layer 05 · Waveguide</span><strong>Micro-Etched Titanium</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Interactive Acoustic Signature Lab -->
       <section class="section" id="acoustic-lab">
         <div class="container">
           <div class="lab-panel reveal-on-scroll">
             <div>
-              <div class="section-kicker">02 / DSP Acoustic Engine</div>
+              <div class="section-kicker">03 / DSP Acoustic Engine</div>
               <h2 class="section-title">Tune Your Signature</h2>
               <p class="section-sub" id="presetTagline">
                 Flat mastering response with microscopic transient retrieval.
@@ -267,12 +340,13 @@
 
             <div class="eq-stage">
               <div class="eq-header">
-                <span>KRONA DSP-04 RESPONSE CURVE</span>
+                <span>KRONA DSP-04 3D WAVE &amp; SPECTRUM</span>
                 <span class="eq-live-pill">
                   <span class="eyebrow-dot" aria-hidden="true"></span>
                   <span id="eqModeLabel">STUDIO REFERENCE</span>
                 </span>
               </div>
+              <canvas id="sonicWave3dCanvas" class="sonic-wave-3d" aria-hidden="true"></canvas>
               <div class="eq-bars" id="eqBars" aria-hidden="true"></div>
               <div class="eq-axis">
                 <span>20 Hz</span>
@@ -292,7 +366,7 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="section-kicker">03 / Material Philosophy</div>
+              <div class="section-kicker">04 / Material Philosophy</div>
               <h2 class="section-title">Built Like an Instrument</h2>
             </div>
           </div>
@@ -350,7 +424,7 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="section-kicker">04 / Verified Collectors</div>
+              <div class="section-kicker">05 / Verified Collectors</div>
               <h2 class="section-title">Trusted in Mastering Suites</h2>
             </div>
           </div>
