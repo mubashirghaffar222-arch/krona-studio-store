@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="KRONA — Precision CNC-machined reference audio, tactile mechanical keyboards, and architectural studio objects crafted in anodized obsidian and copper."
+    />
+    <title>KRONA — Precision Acoustic &amp; Industrial Design Objects</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff5b24'/%3E%3Cstop offset='100%25' stop-color='%23d97742'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 7v18M23 7 13.5 16 23 25' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="assets/hero-headphones.webp" type="image/webp" fetchpriority="high" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="promo-ribbon">
+      Complimentary Express Courier on orders over $500 · Use code <code>KRONA15</code> for 15% off your first studio order
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-mark" aria-label="KRONA Home">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round">
+              <path d="M5 4v16M19 4L9.5 12 19 20" />
+            </svg>
+          </span>
+          KRONA
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="#catalog">Collection</a>
+          <a href="#acoustic-lab">Sonic Lab</a>
+          <a href="#craft">Engineering</a>
+          <a href="#reviews">Collectors</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="openSearchBtn" aria-label="Search catalog">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span>Search</span>
+            <span class="kbd-hint" aria-hidden="true">⌘K</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="headerWishBtn" aria-label="Show saved items">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 21s-7-4.35-9.33-8.5C.67 8.95 2.75 5 6.5 5c2.1 0 3.74 1.15 5.5 3.1C13.76 6.15 15.4 5 17.5 5c3.75 0 5.83 3.95 3.83 7.5C19 16.65 12 21 12 21Z" />
+            </svg>
+            <span class="badge-count muted" id="wishlistCount">0</span>
+          </button>
+
+          <button type="button" class="icon-btn bag-btn" id="openCartBtn" aria-label="Open shopping bag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 8h12l1 12H5L6 8Z" />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+            <span>Bag</span>
+            <span class="badge-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-frame">
+            <div class="hero-media">
+              <picture>
+                <source srcset="assets/hero-headphones.webp" type="image/webp" />
+                <img
+                  src="assets/hero-headphones.jpg"
+                  alt="KRONA AURA-01 matte-black CNC anodized aluminum reference headphones with copper accent ring"
+                  width="1344"
+                  height="756"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <div class="hero-content">
+              <div class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Series 04 · Limited Obsidian Run
+              </div>
+              <h1>Sculpted Sound.<br /><span>Zero Compromise.</span></h1>
+              <p class="hero-lead">
+                Machined from aerospace 6061 aluminum and finished with hand-knurled copper accents.
+                Reference acoustics and tactile desk architecture built for a lifetime of focus.
+              </p>
+              <div class="hero-cta-row">
+                <a href="#catalog" class="btn btn-primary">Explore Collection</a>
+                <button type="button" class="btn btn-secondary" id="heroQuickAddBtn">
+                  Add AURA-01 — $790
+                </button>
+              </div>
+              <div class="hero-telemetry">
+                <div class="telemetry-item">
+                  <strong>50mm</strong>
+                  <span>Beryllium Driver</span>
+                </div>
+                <div class="telemetry-item">
+                  <strong>0.03%</strong>
+                  <span>Harmonic THD</span>
+                </div>
+                <div class="telemetry-item">
+                  <strong>54 hrs</strong>
+                  <span>Lossless Playback</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Value Proposition Strip -->
+      <section class="value-strip" aria-label="Studio guarantees">
+        <div class="container value-grid">
+          <div class="value-card reveal-on-scroll">
+            <div class="value-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" />
+                <path d="M12 22V12M21 7l-9 5-9-5" />
+              </svg>
+            </div>
+            <div>
+              <h3>Free Express Shipping</h3>
+              <p>Insured global air courier over $500</p>
+            </div>
+          </div>
+
+          <div class="value-card reveal-on-scroll">
+            <div class="value-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              </svg>
+            </div>
+            <div>
+              <h3>5-Year Hardware Warranty</h3>
+              <p>Modular user-serviceable components</p>
+            </div>
+          </div>
+
+          <div class="value-card reveal-on-scroll">
+            <div class="value-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </div>
+            <div>
+              <h3>45-Day Studio Audition</h3>
+              <p>Listen in your room, return effortlessly</p>
+            </div>
+          </div>
+
+          <div class="value-card reveal-on-scroll">
+            <div class="value-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <h3>Individually Calibrated</h3>
+              <p>Signed acoustic certificate in every box</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Catalog -->
+      <section class="section" id="catalog">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">01 / Studio Hardware Catalog</div>
+              <h2 class="section-title">Precision Objects</h2>
+              <p class="section-sub">
+                Select a finish directly on any card, inspect acoustic telemetry via Quick View, or add directly to your bag.
+              </p>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);" id="catalogCountLabel">
+              8 objects available
+            </div>
+          </div>
+
+          <div class="catalog-toolbar" role="region" aria-label="Catalog filters">
+            <div class="filter-pills" id="categoryFilters">
+              <button type="button" class="filter-pill" data-category="all" aria-pressed="true">All Objects</button>
+              <button type="button" class="filter-pill" data-category="headphones" aria-pressed="false">Headphones</button>
+              <button type="button" class="filter-pill" data-category="speakers" aria-pressed="false">Speakers &amp; Decks</button>
+              <button type="button" class="filter-pill" data-category="keyboards" aria-pressed="false">Keyboards</button>
+              <button type="button" class="filter-pill" data-category="lighting" aria-pressed="false">Lighting</button>
+              <button type="button" class="filter-pill" data-category="accessories" aria-pressed="false">DAC &amp; Accessories</button>
+            </div>
+
+            <div class="toolbar-controls">
+              <button type="button" class="wishlist-filter-btn" id="savedOnlyBtn" aria-pressed="false">
+                <span aria-hidden="true">♥</span> Saved Only
+              </button>
+              <label for="sortSelect" class="sr-only">Sort products</label>
+              <select id="sortSelect" class="sort-select">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Acoustic Signature Lab -->
+      <section class="section" id="acoustic-lab">
+        <div class="container">
+          <div class="lab-panel reveal-on-scroll">
+            <div>
+              <div class="section-kicker">02 / DSP Acoustic Engine</div>
+              <h2 class="section-title">Tune Your Signature</h2>
+              <p class="section-sub" id="presetTagline">
+                Flat mastering response with microscopic transient retrieval.
+              </p>
+
+              <div class="preset-tabs" id="presetTabs" role="group" aria-label="Acoustic presets">
+                <button type="button" class="preset-tab" data-preset="neutral" aria-pressed="true">Studio Reference</button>
+                <button type="button" class="preset-tab" data-preset="warm" aria-pressed="false">Warm Analog</button>
+                <button type="button" class="preset-tab" data-preset="cinema" aria-pressed="false">Spatial Obsidian</button>
+              </div>
+
+              <div class="lab-metrics" id="labMetrics">
+                <div class="lab-metric">
+                  <span>Soundstage</span>
+                  <strong id="metricStage">Wide 180°</strong>
+                </div>
+                <div class="lab-metric">
+                  <span>Total Distortion</span>
+                  <strong id="metricThd">0.018%</strong>
+                </div>
+                <div class="lab-metric">
+                  <span>Dynamic Range</span>
+                  <strong id="metricDynamics">124 dB</strong>
+                </div>
+                <div class="lab-metric">
+                  <span>DAC Resolution</span>
+                  <strong id="metricSampling">384 kHz / 32-bit</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="eq-stage">
+              <div class="eq-header">
+                <span>KRONA DSP-04 RESPONSE CURVE</span>
+                <span class="eq-live-pill">
+                  <span class="eyebrow-dot" aria-hidden="true"></span>
+                  <span id="eqModeLabel">STUDIO REFERENCE</span>
+                </span>
+              </div>
+              <div class="eq-bars" id="eqBars" aria-hidden="true"></div>
+              <div class="eq-axis">
+                <span>20 Hz</span>
+                <span>125 Hz</span>
+                <span>500 Hz</span>
+                <span>2 kHz</span>
+                <span>8 kHz</span>
+                <span>20 kHz</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Craftsmanship Bento Grid -->
+      <section class="section" id="craft">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">03 / Material Philosophy</div>
+              <h2 class="section-title">Built Like an Instrument</h2>
+            </div>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card span-5 reveal-on-scroll">
+              <div class="bento-num">±0.02mm</div>
+              <div>
+                <h3>5-Axis CNC 6061-T6 Aluminum</h3>
+                <p>
+                  Every chassis begins as a raw architectural billet, milled over four hours and bead-blasted for a glare-free obsidian micro-texture.
+                </p>
+              </div>
+            </article>
+
+            <article class="bento-card span-7 reveal-on-scroll">
+              <div class="bento-num">C11000</div>
+              <div>
+                <h3>Hand-Knurled Solid Copper Touchpoints</h3>
+                <p>
+                  Rotary encoders, hinge collars, and acoustic rings are turned from solid electrolytic copper that warms subtly under your fingertips and develops a dignified studio patina over years of daily work.
+                </p>
+              </div>
+            </article>
+
+            <article class="bento-card span-4 reveal-on-scroll">
+              <div class="bento-num">100%</div>
+              <div>
+                <h3>Modular Repairability</h3>
+                <p>Magnetic earpads, Torx fasteners, and user-replaceable batteries with zero glued enclosures.</p>
+              </div>
+            </article>
+
+            <article class="bento-card span-4 reveal-on-scroll">
+              <div class="bento-num">0 dB</div>
+              <div>
+                <h3>Silent Thermal Architecture</h3>
+                <p>Passive anodized fin dissipation keeps our Class-D GaN monitors and R-2R DAC dead silent.</p>
+              </div>
+            </article>
+
+            <article class="bento-card span-4 reveal-on-scroll">
+              <div class="bento-num">24/192</div>
+              <div>
+                <h3>Uncompressed Studio Signal</h3>
+                <p>Direct USB-C DAC mode, AirPlay 2, and lossless wireless ensure zero audible compression.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verified Reviews -->
+      <section class="section" id="reviews">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">04 / Verified Collectors</div>
+              <h2 class="section-title">Trusted in Mastering Suites</h2>
+            </div>
+          </div>
+
+          <div class="reviews-grid">
+            <article class="review-card reveal-on-scroll">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-quote">
+                “The AURA-01 replaced both my open-back studio cans and my travel pair. The beryllium treble extension is astonishing without ever sounding clinical.”
+              </p>
+              <div class="review-author">
+                <div><strong>Henrik Lindqvist</strong>Mastering Engineer, Stockholm</div>
+                <span>AURA-01</span>
+              </div>
+            </article>
+
+            <article class="review-card reveal-on-scroll">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-quote">
+                “TACT-75 feels carved from volcanic rock. The copper rotary wheel has zero wobble and the gasket typing acoustics are the deepest I have heard out of the box.”
+              </p>
+              <div class="review-author">
+                <div><strong>Amina Al-Mansoor</strong>Industrial Designer, Dubai</div>
+                <span>TACT-75 CNC</span>
+              </div>
+            </article>
+
+            <article class="review-card reveal-on-scroll">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-quote">
+                “Pairing the PULSE-M2 R-2R DAC with the ORBIT-D1 deck transformed my evening listening ritual. Everything feels heirloom-grade.”
+              </p>
+              <div class="review-author">
+                <div><strong>Daniel Okafor</strong>Creative Director, London</div>
+                <span>ORBIT-D1</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Drop Notification Banner -->
+      <section class="section">
+        <div class="container">
+          <div class="drop-banner reveal-on-scroll">
+            <div>
+              <div class="section-kicker">Private Dispatch</div>
+              <h2 class="section-title">First Access to Series 05</h2>
+              <p class="section-sub">
+                Receive numbered batch alerts and unlock instant 15% studio credit with code <strong style="color: var(--accent-bright);">KRONA15</strong>.
+              </p>
+            </div>
+            <form class="drop-form" id="newsletterForm">
+              <label for="newsletterEmail" class="sr-only">Email address</label>
+              <input
+                type="email"
+                id="newsletterEmail"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="you@studio.com"
+              />
+              <button type="submit" class="btn btn-primary">Join Dispatch</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand-mark" style="margin-bottom: 0.9rem;">
+              <span class="brand-emblem" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round">
+                  <path d="M5 4v16M19 4L9.5 12 19 20" />
+                </svg>
+              </span>
+              KRONA
+            </div>
+            <p style="max-width: 34ch; margin: 0;">
+              Architectural audio &amp; tactile workspace objects engineered in Stockholm and shipped globally.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Objects</h4>
+            <ul>
+              <li><a href="#catalog" data-footer-cat="headphones">Headphones</a></li>
+              <li><a href="#catalog" data-footer-cat="speakers">Speakers &amp; Decks</a></li>
+              <li><a href="#catalog" data-footer-cat="keyboards">Keyboards</a></li>
+              <li><a href="#catalog" data-footer-cat="lighting">Studio Lighting</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#craft">5-Year Warranty</a></li>
+              <li><a href="#acoustic-lab">DSP Calibration</a></li>
+              <li><a href="#reviews">Studio Auditions</a></li>
+              <li><a href="#catalog">Promo: KRONA15</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Studio</h4>
+            <ul>
+              <li><span>Stockholm · Tokyo · New York</span></li>
+              <li><span>concierge@krona-audio.studio</span></li>
+              <li><span>Mon–Sat · 09:00–20:00 CET</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 KRONA Industrial Audio AB. All rights reserved.</span>
+          <span>Engineered with Modern Web Standards · Demo Storefront</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =====================================================
+         Native Top-Layer Shopping Bag Drawer (<dialog>)
+         ===================================================== -->
+    <dialog id="cartDialog" class="drawer-dialog" closedby="any" aria-labelledby="cartDialogTitle">
+      <div class="drawer-shell">
+        <div class="dialog-head">
+          <h2 id="cartDialogTitle">Your Bag (<span id="drawerItemCount">0</span>)</h2>
+          <button type="button" class="close-dialog-btn" data-close-dialog="cartDialog" aria-label="Close shopping bag">×</button>
+        </div>
+
+        <div class="shipping-progress" id="shippingProgressBox">
+          <div id="shippingMessage">Add <strong>$500</strong> more for complimentary express courier.</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="shippingProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="cart-items" id="cartItemsList"></div>
+
+        <div class="drawer-foot">
+          <form class="promo-row" id="promoForm">
+            <label for="promoInput" class="sr-only">Promo code</label>
+            <input type="text" id="promoInput" placeholder="Promo code (KRONA15)" autocomplete="off" />
+            <button type="submit" class="btn btn-ghost">Apply</button>
+          </form>
+          <div class="promo-status" id="promoStatus" aria-live="polite"></div>
+
+          <div class="summary-lines">
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <span id="summarySubtotal">$0.00</span>
+            </div>
+            <div class="summary-line" id="discountLine" hidden>
+              <span id="discountLabel">Discount</span>
+              <span id="summaryDiscount" style="color: var(--success);">-$0.00</span>
+            </div>
+            <div class="summary-line">
+              <span>Express Courier</span>
+              <span id="summaryShipping">$0.00</span>
+            </div>
+            <div class="summary-line total">
+              <span>Total</span>
+              <span id="summaryTotal">$0.00</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="proceedCheckoutBtn" style="width: 100%;" disabled>
+            Proceed to Checkout
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- =====================================================
+         Native Top-Layer Product Quick-View Modal (<dialog>)
+         ===================================================== -->
+    <dialog id="quickViewDialog" class="modal-dialog" closedby="any" aria-labelledby="qvTitle">
+      <div class="dialog-head">
+        <h2 id="qvTitle">Product Details</h2>
+        <button type="button" class="close-dialog-btn" data-close-dialog="quickViewDialog" aria-label="Close quick view">×</button>
+      </div>
+      <div class="qv-grid" id="quickViewContent"></div>
+    </dialog>
+
+    <!-- =====================================================
+         Native Top-Layer Multi-Step Checkout Modal (<dialog>)
+         ===================================================== -->
+    <dialog id="checkoutDialog" class="modal-dialog" closedby="any" aria-labelledby="checkoutTitle">
+      <div class="dialog-head">
+        <h2 id="checkoutTitle">Express Studio Checkout</h2>
+        <button type="button" class="close-dialog-btn" data-close-dialog="checkoutDialog" aria-label="Close checkout">×</button>
+      </div>
+      <div class="checkout-steps" id="checkoutStepsBar">
+        <span class="checkout-step active" data-step="1">01 · Shipping</span>
+        <span class="checkout-step" data-step="2">02 · Payment</span>
+        <span class="checkout-step" data-step="3">03 · Confirmation</span>
+      </div>
+      <div class="checkout-body" id="checkoutBody"></div>
+    </dialog>
+
+    <!-- =====================================================
+         Native Top-Layer Command Search Modal (<dialog>)
+         ===================================================== -->
+    <dialog id="searchDialog" class="modal-dialog search-dialog" closedby="any" aria-labelledby="searchDialogLabel">
+      <h2 id="searchDialogLabel" class="sr-only">Search KRONA Catalog</h2>
+      <div class="search-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          type="search"
+          id="commandSearchInput"
+          placeholder="Search headphones, DAC, keyboard, copper, KRN-AU01..."
+          autocomplete="off"
+        />
+        <button type="button" class="close-dialog-btn" data-close-dialog="searchDialog" aria-label="Close search">×</button>
+      </div>
+      <div class="search-results" id="searchResultsList"></div>
+    </dialog>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
